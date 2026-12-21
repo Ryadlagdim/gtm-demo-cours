@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boutique de demonstration - Cours Web Analytics</title>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N6MMH9W4');</script>
+<!-- End Google Tag Manager -->
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1a1a1a}
+  header{background:#fff;border-bottom:1px solid #e3e6ea;padding:18px 28px;font-weight:600}
+  main{max-width:760px;margin:40px auto;padding:0 20px}
+  .card{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:24px;display:flex;gap:24px;align-items:center}
+  .thumb{width:140px;height:140px;border-radius:10px;background:linear-gradient(135deg,#1a73e8,#8ab4f8);flex:none}
+  h1{font-size:22px;margin:0 0 8px}
+  .price{font-size:20px;font-weight:700;margin:12px 0}
+  button{background:#1a73e8;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:15px;cursor:pointer}
+  button:hover{background:#1765cc}
+  .note{margin-top:28px;font-size:14px;color:#5f6368;line-height:1.6}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N6MMH9W4"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header>Boutique de demonstration - Cours Web Analytics</header>
+
+<main>
+  <div class="card">
+    <div class="thumb"></div>
+    <div>
+      <h1>T-shirt demo</h1>
+      <p>Produit de test pour observer la collecte des donnees.</p>
+      <div class="price">19,90 &euro;</div>
+      <button id="add-to-cart" type="button">Ajouter au panier</button>
+    </div>
+  </div>
+
+  <p class="note">
+    Page de demonstration montee pour un expose de cours. Chaque clic sur
+    &laquo;&nbsp;Ajouter au panier&nbsp;&raquo; pousse un evenement dans le dataLayer et
+    declenche la balise GTM correspondante.
+  </p>
+</main>
+
+<script>
+  document.getElementById('add-to-cart').addEventListener('click', function () {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'add_to_cart',
+      ecommerce: {
+        items: [{
+          item_name: 'T-shirt demo',
+          item_id: 'TS-DEMO-01',
+          price: 19.9,
+          quantity: 1
+        }]
+      }
+    });
+  });
+</script>
+</body>
+</html>
